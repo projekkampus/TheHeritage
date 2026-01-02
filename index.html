@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE HERITAGE - Luxury Fashion House</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLE & RESET --- */
+        :root {
+            --primary-dark: #1A2e22; /* Deep Forest Green - Old Money Vibe */
+            --primary-cream: #F9F7F2; /* Soft Ivory */
+            --accent-gold: #C5A059; /* Muted Gold/Champagne */
+            --text-dark: #2C2C2C;
+            --text-light: #F9F7F2;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1px;
+        }
+
+        /* --- HEADER / NAVBAR --- */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(249, 247, 242, 0.95); /* Semi-transparent Cream */
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: 0.4s ease;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            color: var(--text-dark);
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 25px;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+        }
+
+        .nav-icons i:hover {
+            color: var(--accent-gold);
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 90vh;
+            background: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop'); 
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            color: var(--primary-cream);
+        }
+
+        .hero-title {
+            font-size: 4rem;
+            font-weight: 400;
+            font-style: italic;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        .btn-luxury {
+            display: inline-block;
+            padding: 15px 40px;
+            background-color: transparent;
+            border: 1px solid var(--primary-cream);
+            color: var(--primary-cream);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            transition: 0.4s;
+        }
+
+        .btn-luxury:hover {
+            background-color: var(--primary-cream);
+            color: var(--primary-dark);
+        }
+
+        /* --- BRANDS SCROLL --- */
+        .brands-section {
+            padding: 40px 0;
+            border-bottom: 1px solid #e0e0e0;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .brands-container {
+            display: inline-block;
+            animation: slide 20s infinite linear;
+        }
+
+        .brand-name {
+            display: inline-block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: #888;
+            margin: 0 40px;
+            text-transform: uppercase;
+        }
+
+        @keyframes slide {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        /* --- COLLECTIONS GRID --- */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 0 50px 80px;
+        }
+
+        .product-card {
+            background: white;
+            transition: 0.3s;
+            cursor: pointer;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            filter: brightness(0.95);
+            transition: 0.4s;
+        }
+
+        .product-card:hover .product-image {
+            filter: brightness(1.05);
+            transform: scale(1.01);
+        }
+
+        .product-info {
+            padding: 20px 0;
+            text-align: center;
+        }
+
+        .brand-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 5px;
+        }
+
+        .product-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .price {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--primary-cream);
+            padding: 80px 50px 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .copyright {
+            font-size: 0.7rem;
+            color: #666;
+            border-top: 1px solid #333;
+            padding-top: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header { padding: 20px; }
+            .nav-links { display: none; } /* Simplified for demo */
+            .hero-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        Gratis Pengiriman Seluruh Dunia • Kemasan Eksklusif
+    </div>
+
+    <header>
+        <div class="logo">
+            <a href="index.html" class="logo-text">The Heritage</a>
+        </div>
+        
+        <nav>
+            <ul class="nav-links">
+                <li><a href="koleksibaru.html">Koleksi Baru</a></li>
+                <li><a href="pria.html">Pria</a></li>
+                <li><a href="wanita.html">Wanita</a></li>
+                <li><a href="desainer.html">Desainer</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="far fa-heart"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="hero-subtitle">KOLEKSI MUSIM GUGUR/DINGIN 2026</p>
+            <h1 class="hero-title">Elegansi Abadi</h1>
+            <a href="#" class="btn-luxury">Jelajahi Koleksi</a>
+        </div>
+    </section>
+
+    <section class="brands-section">
+        <div class="brands-container">
+            <span class="brand-name">Gucci</span>
+            <span class="brand-name">Balenciaga</span>
+            <span class="brand-name">Louis Vuitton</span>
+            <span class="brand-name">Dior</span>
+            <span class="brand-name">Celine</span>
+            <span class="brand-name">Chanel</span>
+            <span class="brand-name">Givenchy</span>
+            <span class="brand-name">Hermès</span>
+            <span class="brand-name">Saint Laurent</span>
+            <span class="brand-name">Gucci</span>
+            <span class="brand-name">Balenciaga</span>
+            <span class="brand-name">Louis Vuitton</span>
+            <span class="brand-name">Dior</span>
+            <span class="brand-name">Celine</span>
+        </div>
+    </section>
+
+    <section class="featured-products">
+        <div class="section-title">
+            <h2>Pilihan Kurator</h2>
+            <p>Simbol kemewahan dan status tertinggi</p>
+        </div>
+
+        <div class="grid-container">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=2069&auto=format&fit=crop" alt="Coat" class="product-image">
+                <div class="product-info">
+                    <div class="brand-label">Burberry</div>
+                    <div class="product-name">The Classic Trench</div>
+                    <div class="price">IDR 45.000.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1935&auto=format&fit=crop" alt="Bag" class="product-image">
+                <div class="product-info">
+                    <div class="brand-label">Hermès</div>
+                    <div class="product-name">Birkin 30 Togo</div>
+                    <div class="price">IDR 350.000.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?q=80&w=1957&auto=format&fit=crop" alt="Bag" class="product-image">
+                <div class="product-info">
+                    <div class="brand-label">Chanel</div>
+                    <div class="product-name">Classic Flap Bag</div>
+                    <div class="price">IDR 150.000.000</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">THE HERITAGE</div>
+        <div class="footer-links">
+            <a href="#">Tentang Kami</a>
+            <a href="#">Layanan Pelanggan</a>
+            <a href="#">Butik</a>
+            <a href="#">Privasi</a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 THE HERITAGE GROUP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Collection - THE HERITAGE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- COPY VARIABLES DARI HALAMAN DEPAN --- */
+        :root {
+            --primary-dark: #1A2e22; 
+            --primary-cream: #F9F7F2; 
+            --accent-gold: #C5A059; 
+            --text-dark: #2C2C2C;
+            --border-color: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--text-dark);
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER & NAV (SAMA SEPERTI HOMEPAGE) --- */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(249, 247, 242, 0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        .nav-icons { display: flex; gap: 25px; font-size: 1.1rem; color: var(--primary-dark); }
+
+        /* --- PAGE HEADER --- */
+        .collection-header {
+            text-align: center;
+            padding: 80px 20px 60px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .collection-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+
+        .collection-desc {
+            font-size: 0.9rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+            letter-spacing: 1px;
+            line-height: 1.6;
+        }
+
+        /* --- MAIN LAYOUT (SIDEBAR + GRID) --- */
+        .main-container {
+            display: flex;
+            padding: 50px;
+            gap: 50px;
+        }
+
+        /* Sidebar Filter */
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+        }
+
+        .filter-group { margin-bottom: 40px; }
+        
+        .filter-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: var(--primary-dark);
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 10px;
+            display: block;
+        }
+
+        .filter-list li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #555;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .filter-list li:hover {
+            color: var(--accent-gold);
+            padding-left: 5px; /* Subtle movement */
+        }
+
+        /* Product Grid */
+        .product-grid {
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 40px 30px;
+        }
+
+        .product-card {
+            background: transparent;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            height: 400px;
+            width: 100%;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.03);
+        }
+
+        /* Overlay Tag (New Arrival) */
+        .tag {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background-color: var(--primary-dark);
+            color: var(--primary-cream);
+            padding: 5px 12px;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-details {
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .p-brand {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #888;
+            margin-bottom: 8px;
+        }
+
+        .p-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .p-price {
+            font-size: 0.9rem;
+            color: var(--accent-gold);
+            font-weight: 600;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 80px;
+            padding-bottom: 40px;
+        }
+
+        .page-num {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #ccc;
+            font-family: 'Playfair Display', serif;
+            transition: 0.3s;
+        }
+
+        .page-num.active, .page-num:hover {
+            background-color: var(--primary-dark);
+            color: var(--primary-cream);
+            border-color: var(--primary-dark);
+        }
+
+        /* Footer Simple */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--primary-cream);
+            padding: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 900px) {
+            .main-container { flex-direction: column; padding: 20px; }
+            .sidebar { width: 100%; position: static; margin-bottom: 30px; }
+            .filter-list { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 10px;}
+            .filter-title { border: none; font-size: 1rem; margin-bottom: 10px;}
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Koleksi Musim Semi/Panas 2026 Tersedia Sekarang</div>
+
+    <header>
+        <div class="logo"><a href="index.html" class="logo-text">The Heritage</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="koleksibaru.html" style="font-weight: bold; border-bottom: 1px solid var(--accent-gold);">Koleksi Baru</a></li>
+                <li><a href="pria.html">Pria</a></li>
+                <li><a href="wanita.html">Wanita</a></li>
+                <li><a href="desainer.html">Desainer</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="collection-header">
+        <h1 class="collection-title">Musim Gugur '26</h1>
+        <p class="collection-desc">
+            Sebuah eksplorasi dari tekstur klasik dan siluet modern. <br>
+            Menampilkan karya terbaru dari rumah mode Paris dan Milan.
+        </p>
+    </section>
+
+    <div class="main-container">
+        
+        <aside class="sidebar">
+            <div class="filter-group">
+                <span class="filter-title">Desainer</span>
+                <ul class="filter-list">
+                    <li>Semua Desainer</li>
+                    <li>Balenciaga</li>
+                    <li>Celine</li>
+                    <li>Dior</li>
+                    <li>Gucci</li>
+                    <li>Loro Piana</li>
+                    <li>Saint Laurent</li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-title">Kategori</span>
+                <ul class="filter-list">
+                    <li>Ready-to-Wear</li>
+                    <li>Tas & Bagasi</li>
+                    <li>Sepatu</li>
+                    <li>Aksesoris</li>
+                    <li>Perhiasan Halus</li>
+                </ul>
+            </div>
+
+            <div class="filter-group">
+                <span class="filter-title">Warna</span>
+                <ul class="filter-list">
+                    <li>Hitam</li>
+                    <li>Putih Gading</li>
+                    <li>Cokelat Kulit</li>
+                    <li>Emas</li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="product-grid">
+            
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <span class="tag">Baru Masuk</span>
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=1936&auto=format&fit=crop" class="product-image" alt="Jacket">
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Saint Laurent</div>
+                    <div class="p-name">Wool Gabardine Jacket</div>
+                    <div class="p-price">IDR 42.000.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <span class="tag">Eksklusif</span>
+                    <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?q=80&w=2080&auto=format&fit=crop" class="product-image" alt="Shoes">
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Gucci</div>
+                    <div class="p-name">Horsebit Leather Loafers</div>
+                    <div class="p-price">IDR 18.500.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1935&auto=format&fit=crop" class="product-image" alt="Bag">
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Celine</div>
+                    <div class="p-name">Triomphe Shoulder Bag</div>
+                    <div class="p-price">IDR 55.000.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <span class="tag">Runway</span>
+                    <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?q=80&w=1887&auto=format&fit=crop" class="product-image" alt="Dress">
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Dior</div>
+                    <div class="p-name">Silk Taffeta Dress</div>
+                    <div class="p-price">IDR 85.000.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?q=80&w=1888&auto=format&fit=crop" class="product-image" alt="Scarf">
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Burberry</div>
+                    <div class="p-name">Cashmere Check Scarf</div>
+                    <div class="p-price">IDR 9.500.000</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="image-wrapper">
+                    <img src="Shelton Wool Suit.webp" class="product-image" alt="Suit">
+                </div>
+                <div class="product-details">
+                    <div class="p-brand">Tom Ford</div>
+                    <div class="p-name">Shelton Wool Suit</div>
+                    <div class="p-price">IDR 65.000.000</div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div class="pagination">
+        <a href="#" class="page-num active">1</a>
+        <a href="#" class="page-num">2</a>
+        <a href="#" class="page-num">3</a>
+        <a href="#" class="page-num"><i class="fas fa-chevron-right"></i></a>
+    </div>
+
+    <footer>
+        &copy; 2026 THE HERITAGE GROUP. Luxury Fashion Retailer.
+    </footer>
+
+</body>
+</html>

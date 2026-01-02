@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Designers - THE HERITAGE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES --- */
+        :root {
+            --primary-dark: #1A2e22; 
+            --primary-cream: #F9F7F2; 
+            --accent-gold: #C5A059; 
+            --text-dark: #2C2C2C;
+            --border-light: #e0e0e0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background-color: var(--primary-cream);
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- HEADER --- */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--accent-gold);
+            text-align: center;
+            padding: 8px 0;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(249, 247, 242, 0.98);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+        
+        .nav-links a:hover, .nav-links a.active { color: var(--accent-gold); }
+        .nav-links a.active::after {
+            content: ''; position: absolute; width: 100%; height: 1px;
+            bottom: -5px; left: 0; background-color: var(--accent-gold);
+        }
+
+        .nav-icons { display: flex; gap: 25px; font-size: 1.1rem; color: var(--primary-dark); }
+
+        /* --- HERO SECTION --- */
+        .designers-hero {
+            padding: 80px 50px 60px;
+            text-align: center;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .designers-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .designers-hero p {
+            max-width: 600px;
+            margin: 0 auto;
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* --- SPOTLIGHT SECTION (Featured Brands) --- */
+        .spotlight-section {
+            padding: 80px 50px;
+        }
+
+        .spotlight-title {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 60px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #888;
+        }
+
+        .spotlight-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .spotlight-card {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            group: cursor-pointer;
+        }
+
+        .spotlight-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+            filter: brightness(0.9);
+        }
+
+        .spotlight-card:hover .spotlight-img {
+            transform: scale(1.05);
+            filter: brightness(1);
+        }
+
+        .spotlight-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 40px 30px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            text-align: center;
+        }
+
+        .spotlight-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .spotlight-desc {
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+
+        /* --- A-Z DIRECTORY --- */
+        .directory-section {
+            background-color: white; /* Contrast with cream body */
+            padding: 80px 50px;
+        }
+
+        .az-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 60px;
+            font-family: 'Playfair Display', serif;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 30px;
+        }
+
+        .az-nav span {
+            cursor: pointer;
+            color: #888;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .az-nav span:hover {
+            color: var(--primary-dark);
+            font-weight: bold;
+        }
+
+        .directory-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 50px;
+        }
+
+        .letter-group h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .brand-list li {
+            margin-bottom: 12px;
+        }
+
+        .brand-list a {
+            font-size: 0.95rem;
+            color: #444;
+            transition: 0.2s;
+        }
+
+        .brand-list a:hover {
+            color: var(--primary-dark);
+            padding-left: 5px;
+            font-weight: 600;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--primary-cream);
+            padding: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+        }
+
+        @media (max-width: 900px) {
+            .spotlight-grid { grid-template-columns: 1fr; }
+            .directory-grid { grid-template-columns: 1fr 1fr; }
+            .header { padding: 20px; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Pengiriman Internasional Tersedia ke 50+ Negara</div>
+
+    <header>
+        <div class="logo"><a href="index.html" class="logo-text">The Heritage</a></div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="koleksibaru.html">Koleksi Baru</a></li>
+                <li><a href="pria.html">Pria</a></li>
+                <li><a href="wanita.html">Wanita</a></li>
+                <li><a href="desainer.html" class="active">Desainer</a></li>
+            </ul>
+        </nav>
+        <div class="nav-icons">
+            <i class="fas fa-search"></i>
+            <i class="fas fa-shopping-bag"></i>
+        </div>
+    </header>
+
+    <section class="designers-hero">
+        <h1>The Maisons</h1>
+        <p>
+            Kurasi rumah mode paling berpengaruh di dunia. <br>
+            Dari warisan klasik Eropa hingga inovator modern.
+        </p>
+    </section>
+
+    <section class="spotlight-section">
+        <div class="spotlight-title">Featured Highlights</div>
+        
+        <div class="spotlight-grid">
+            <div class="spotlight-card">
+                <img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?q=80&w=2069&auto=format&fit=crop" class="spotlight-img" alt="Burberry">
+                <div class="spotlight-overlay">
+                    <div class="spotlight-name">Burberry</div>
+                    <div class="spotlight-desc">British Heritage</div>
+                </div>
+            </div>
+
+            <div class="spotlight-card">
+                <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=1974&auto=format&fit=crop" class="spotlight-img" alt="Chanel Style">
+                <div class="spotlight-overlay">
+                    <div class="spotlight-name">Chanel</div>
+                    <div class="spotlight-desc">Parisian Chic</div>
+                </div>
+            </div>
+
+            <div class="spotlight-card">
+                <img src="Ralph Lauren.webp" class="spotlight-img" alt="Ralph Lauren Style">
+                <div class="spotlight-overlay">
+                    <div class="spotlight-name">Ralph Lauren</div>
+                    <div class="spotlight-desc">American Elegance</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="directory-section">
+        
+        <div class="az-nav">
+            <span>A</span> <span>B</span> <span>C</span> <span>D</span> 
+            <span>E</span> <span>F</span> <span>G</span> <span>H</span> 
+            <span>I</span> <span>J</span> <span>K</span> <span>L</span> 
+            <span>M</span> <span>N</span> <span>O</span> <span>P</span> 
+            <span>Q</span> <span>R</span> <span>S</span> <span>T</span> 
+            <span>U</span> <span>V</span> <span>W</span> <span>X</span> 
+            <span>Y</span> <span>Z</span>
+        </div>
+
+        <div class="directory-grid">
+            
+            <div class="letter-group">
+                <h3>A</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Acne Studios</a></li>
+                    <li><a href="#">Alexander McQueen</a></li>
+                    <li><a href="#">Amiri</a></li>
+                    <li><a href="#">Armani</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>B</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Balenciaga</a></li>
+                    <li><a href="#">Balmain</a></li>
+                    <li><a href="#">Bottega Veneta</a></li>
+                    <li><a href="#">Brunello Cucinelli</a></li>
+                    <li><a href="#">Burberry</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>C</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Cartier</a></li>
+                    <li><a href="#">Celine</a></li>
+                    <li><a href="#">Chanel</a></li>
+                    <li><a href="#">Chloé</a></li>
+                    <li><a href="#">Christian Louboutin</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>D</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Dior</a></li>
+                    <li><a href="#">Dolce & Gabbana</a></li>
+                    <li><a href="#">Dries Van Noten</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>F</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Fendi</a></li>
+                    <li><a href="#">Ferragamo</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>G</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Givenchy</a></li>
+                    <li><a href="#">Gucci</a></li>
+                    <li><a href="#">Goyard</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>H</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Hermès</a></li>
+                    <li><a href="#">Hugo Boss</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>L</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Lanvin</a></li>
+                    <li><a href="#">Loewe</a></li>
+                    <li><a href="#">Loro Piana</a></li>
+                    <li><a href="#">Louis Vuitton</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>P</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Prada</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>R</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Ralph Lauren</a></li>
+                    <li><a href="#">Rimowa</a></li>
+                    <li><a href="#">Rolex</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>S</h3>
+                <ul class="brand-list">
+                    <li><a href="#">Saint Laurent</a></li>
+                    <li><a href="#">Stefano Ricci</a></li>
+                </ul>
+            </div>
+
+            <div class="letter-group">
+                <h3>T</h3>
+                <ul class="brand-list">
+                    <li><a href="#">The Row</a></li>
+                    <li><a href="#">Thom Browne</a></li>
+                    <li><a href="#">Tom Ford</a></li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        &copy; 2026 THE HERITAGE GROUP. Curators of Luxury.
+    </footer>
+
+</body>
+</html>
